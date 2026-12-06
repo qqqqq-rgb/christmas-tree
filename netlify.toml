@@ -1,0 +1,20 @@
+[build]
+  command = "mkdir -p dist && cp index.html favicon.png standalone-export.js tree-morph.html camera-test.html 使用说明.txt dist/ && cp -r assets audio fonts mediapipe dist/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/gift"
+  to = "/.netlify/functions/gift"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
