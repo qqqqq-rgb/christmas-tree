@@ -8,12 +8,13 @@
     <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
     <title>Merry Christmas</title>
     <script>
-      // 本地调试：本地点「生成分享链接」时，直接写到线上 Netlify，链接也指向线上站点。
+      // 本地调试：本地点「生成分享链接」时，写到线上后端，链接指向 GitHub Pages 站点。
       (function () {
         // GitHub Pages 是纯静态托管，没有 /api 后端：
-        // 分享接口固定走公共后端，分享链接则回到当前站点（相对路径）。
+        // 分享接口固定走公共后端；非本地环境分享链接用相对路径回到当前站点。
+        var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
         window.__SHARE_API__ = 'https://heartfelt-cendol-978221.netlify.app/api/gift';
-        window.__SHARE_LINK_BASE__ = '';
+        window.__SHARE_LINK_BASE__ = local ? 'https://qqqqq-rgb.github.io/christmas-tree/' : '';
       })();
     </script>
     <script type="module" crossorigin src="./assets/index-Cg_oghAg.js"></script>
